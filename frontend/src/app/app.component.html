@@ -1,0 +1,16 @@
+<div style="max-width: 800px; margin: 2rem auto; padding: 1rem;">
+  <h1>{{ title }}</h1>
+
+  <div style="display: grid; grid-template-columns: 1fr; gap: 1rem;">
+    <app-image-upload (fileSelected)="onFileSelected($event)"></app-image-upload>
+    <app-trend-selector (trendChange)="onTrendChange($event)"></app-trend-selector>
+
+    <button (click)="generate()" [disabled]="loading" style="padding: 0.5rem 1rem;">
+      {{ loading ? 'Generating...' : 'Generate' }}
+    </button>
+
+    <app-result-display [url]="resultUrl" [loading]="loading" [error]="error"></app-result-display>
+  </div>
+</div>
+
+
